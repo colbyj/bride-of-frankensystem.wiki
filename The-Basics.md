@@ -78,7 +78,7 @@ Experiments often include a survey component, and so BOF provides a system in wh
 questionnaires. This system makes use of `.json` files, which make use of a notation that is relatively easy for
 humans to read and understand. Questionnaires should be placed inside of the `/app/questionnaires` directory.
 
-Further reading: [Creating custom questionnaires](forms)
+Further reading: [Creating custom questionnaires](questionnaires)
 
 
 Page Sequence
@@ -107,7 +107,7 @@ would like to display.
 
 **Notes**
 * Each path specified in the page list must be unique.
-* Custom paths are defined in Blueprints. See the [Extending BOFS](extending-bofs) section.
+* Custom paths are defined in Blueprints. See the [Custom Pages](custom-pages) section of the wiki.
 * If you have multiple pages with the same name (such as "Questionnaire"), they will be grouped together in the
   "breadcrumb"-style progress status. For example "Questionnaire (5)" if there are 5 in the group or "Questionnaire
   (2 of 5)" if the participant is viewing the 2nd questionnaire in the group.
