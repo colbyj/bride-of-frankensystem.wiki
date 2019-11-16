@@ -1,3 +1,5 @@
+Developing your own BOFS projects beyond the basics will require a working knowledge of the Flask web framework. Therefore, you should start by familiarizing yourself with their [Quickstart](https://flask.palletsprojects.com/en/1.1.x/quickstart/) guide.
+
 Project Structure
 =================
 BOFS is intended to be installed as a Python library and then used for one or more projects. These projects will contain
@@ -7,8 +9,6 @@ the following files and directories:
 * `/app/project.cfg` (a file that defines project-related settings)
 * `/app/questionnaires` (the directory in which you will place all json-defined questionnaires)
 * `/app/templates` (a directory that you can use to add your own or override the default Flask/Jinja2 templates)
-
-Developing your own BOFS projects beyond the basics will require a working knowledge of the Flask web framework. Therefore, you should start by familiarizing yourself with their [Quickstart](https://flask.palletsprojects.com/en/1.1.x/quickstart/) guide.
 
 The run.py File
 ---------------
