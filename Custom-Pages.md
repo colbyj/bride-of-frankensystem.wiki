@@ -77,8 +77,14 @@ my_blueprint = Blueprint('my_blueprint', __name__,
 
 Routes
 ------
-Routes are defined just like the are in a regular Flask application. In addition to the standard route decorator, you
-will probably want to use either the `@verify_correct_page` or `@verify_session_valid` decorators on your route.
+Routes are defined just like they are in a regular Flask application. This documentation will not go into detail
+regarding how this usually works with Flask, except that routes are defined using the `@route` decorator. This decorator
+requires at least one parameter: the url of the page. If this page is view-only (i.e., via a GET request), then the
+remaining default parameters will be acceptable; if users can also POST form data to this page, then you need to add a
+second parameter, `methods=['GET', 'POST']`.
+
+In addition to the standard route decorator, you will probably want to use either the `@verify_correct_page` or
+`@verify_session_valid` decorators on your route.
 
 * `@verify_correct_page` will ensure that the user is on the correct page of `PAGE_LIST`, and redirect the user if they
 aren't.
@@ -102,27 +108,77 @@ This route will be accessible at `http://<host>:<port>/example` (if you haven't 
 Templates
 ---------
 Flask uses the Jinja 2 templating system. Refer to the [Jinja 2](https://jinja.palletsprojects.com/en/2.10.x/)
-documentation for details.
+documentation for details. While this documentation will not go into detail regarding how to use Jinja, there are some
+considerations that are unique to using BOFS.
 
-Static Files
-------------
+### Rendering ###
+Templates are rendered by returning `render_template(...)` in your route function.
+
+### Theming ###
+If you want your custom pages to look and feel like other pages in BOFS, you will want to extend the base
+`template.html` file.
+
+```jinja2
+{% extends "template.html" %}
+{% block head %}
+{% endblock %}
+
+{% block content %}
+    ...
+{% endblock %}
+```
+
+### Passing Variables to Templates ###
+You can add keyword arguments to `render_template` to pass variables to your template.
+
+From Python:
+```python
+@my_blueprint.route("/example")
+@verify_session_valid
+@verify_correct_page
+def example():
+    # Do some stuff
+    has_done_stuff = True
+    return render_template("example.html", has_done_stuff=has_done_stuff)
+```
+
+This can be printed out in your Jinja template using `{{ has_done_stuff }}`.
+
+### BOFS-related Variables ###
+These variables are available from templates without needing to be explicitly passed in.
+
+* `session['participantID']` - Accessible on pages that verify_session_valid.
+* `session['condition']` - Accessible on pages that verify_session_valid.
+* `debug` - A boolean indicating whether the project is being run in debug mode.
+* `config[...]` - Flask/BOFS configuration settings
+
+### URLs and Static Files ###
+Flask has the `url_for` function to generate URLs for routes and static files in your project.
+
+* `{{ url_for('my_blueprint.example') }}`
+* `{{ url_for('BOFS_static', filename='...') }}`
+* `{{ url_for('my_blueprint.static', filename='...') }}`
+
+### Progressing in the Experiment ###
+
+Independent of form submission or in Javascript, then redirect the user to `/redirect_next_page`.
+
+If in Python code, the use `return redirect("/redirect_next_page")`.
 
 Models
 ======
-
-To create new database tables, you should define models (unless you insist on writing queries by hand, which you can
-still do). You define models inside of the `models.py` file in your blueprint's directory.
+To create new database tables, you should define models inside of the `models.py` file in your blueprint's directory.
 
 The basic structure looks like this:
 
 ```python
-    def create(db):
-        class MyModel(db.Model):
-            __tablename__ = "my_model"
+def create(db):
+    class MyModel(db.Model):
+        __tablename__ = "my_model"
 
-            # Define columns
+        # Define columns
 
-        return MyModel
+    return MyModel
 ```
 
 If you have multiple models, simply define many classes inside of the `create()` method and return a tuple. All that
@@ -144,7 +200,7 @@ The Database
 Accessing the database can be done by importing the db object:
 
 ```python
-    from BOFS.globals import db
+from BOFS.globals import db
 ```
 
 ### Using Models
@@ -164,30 +220,30 @@ The recommended method is using `db.session`.
 Adding a new row to a table when you have a model defined named BejeweledStats:
 
 ```python
-    stat = db.BejeweledStats()
-    stat.timeCompleted = datetime.now()
-    stat.participantID = session['participantID']
-    stat.roundNum = request.form['roundNum']
-    stat.score = request.form['score']
+stat = db.BejeweledStats()
+stat.timeCompleted = datetime.now()
+stat.participantID = session['participantID']
+stat.roundNum = request.form['roundNum']
+stat.score = request.form['score']
 
-    db.session.add(stat)
-    db.session.commit()
+db.session.add(stat)
+db.session.commit()
 ```
 
 Querying a participant and accessing the data for one of their questionnaires:
 
 ```python
-    participant = db.Participant.query.get(session['participantID'])
-    demographics = participant.questionnaire("Demographics")
+participant = db.Participant.query.get(session['participantID'])
+demographics = participant.questionnaire("Demographics")
 ```
 
 Getting a list of all participants who have finished the study:
 
 ```python
-    participants = db.session.query(db.Participant).filter(db.Participant.finished == 0).all()
+participants = db.session.query(db.Participant).filter(db.Participant.finished == 0).all()
 ```
 
 Loading Blueprints
 ------------------
 
-Blueprints will load automatically.
+Blueprints will load automatically if they are placed in the correct directory.
