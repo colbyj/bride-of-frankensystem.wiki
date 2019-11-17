@@ -21,7 +21,6 @@ directory.
 
 Views
 =====
-
 Adding custom views to BOFS will require you to be familiar with Flask, a Python web framework. Views in Flask are made
 up of three different components:
 
@@ -34,7 +33,6 @@ as the routes.
 
 Initial Steps
 -------------
-
 All blueprints require their own subdirectory inside `/app`. Inside that directory, at a minimum, you require a blank
 `__init__.py` file and `view.py` file that create an instance of Flask's
 [Blueprint](https://flask.palletsprojects.com/en/1.1.x/api/#blueprint-objects) class that has the same name as your
@@ -108,7 +106,7 @@ This route will be accessible at `http://<host>:<port>/example` (if you haven't 
 Templates
 ---------
 Flask uses the Jinja 2 templating system. Refer to the [Jinja 2](https://jinja.palletsprojects.com/en/2.10.x/)
-documentation for details. While this documentation will not go into detail regarding how to use Jinja, there are some
+documentation for details. This documentation discusses only the minimum regarding how to use Jinja, as well as the
 considerations that are unique to using BOFS.
 
 ### Rendering ###
@@ -153,17 +151,36 @@ These variables are available from templates without needing to be explicitly pa
 * `config[...]` - Flask/BOFS configuration settings
 
 ### URLs and Static Files ###
-Flask has the `url_for` function to generate URLs for routes and static files in your project.
+Flask has the `url_for` function to generate URLs for routes and static files in your project. These are recommended
+over hard-coding URLs.
 
 * `{{ url_for('my_blueprint.example') }}`
+  - Get the URL for the route in `my_blueprint` called example (based off of the
+  function name).
 * `{{ url_for('BOFS_static', filename='...') }}`
+  - Get a static file with the specified `filename` that is in BOFS
+  itself or in `/app/static`.
 * `{{ url_for('my_blueprint.static', filename='...') }}`
+  - Get a static file with the specified `filename` that is in
+  the static folder specified in your Blueprint.
 
 ### Progressing in the Experiment ###
 
 Independent of form submission or in Javascript, then redirect the user to `/redirect_next_page`.
 
-If in Python code, the use `return redirect("/redirect_next_page")`.
+If in Python code, then use `return redirect("/redirect_next_page")`. This might be used if you want to handle a form
+in your route. For example:
+
+```python
+@my_blueprint.route("/example_with_form", methods=['GET', 'POST'])
+@verify_correct_page
+@verify_session_valid
+def example_with_form():
+    if request.method == 'POST':
+        # ... do some things
+        return redirect("/redirect_next_page")
+    return render_template("example_with_form.html")
+```
 
 Models
 ======
@@ -196,7 +213,6 @@ about the various column types which are available. There are just two things to
 
 The Database
 ------------
-
 Accessing the database can be done by importing the db object:
 
 ```python
@@ -244,6 +260,5 @@ participants = db.session.query(db.Participant).filter(db.Participant.finished =
 ```
 
 Loading Blueprints
-------------------
-
+==================
 Blueprints will load automatically if they are placed in the correct directory.
