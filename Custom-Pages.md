@@ -164,6 +164,8 @@ over hard-coding URLs.
   - Get a static file with the specified `filename` that is in
   the static folder specified in your Blueprint.
 
+See Flask's API documentation for [url_for](https://flask.palletsprojects.com/en/1.1.x/api/#flask.url_for).
+
 ### Progressing in the Experiment ###
 
 Independent of form submission or in Javascript, then redirect the user to `/redirect_next_page`.
@@ -184,80 +186,80 @@ def example_with_form():
 
 Models
 ======
-To create new database tables, you should define models inside of the `models.py` file in your blueprint's directory.
+In BOFS, models are defined using SQLAlchemy's ORM (although there is nothing preventing you from accessing a database
+directly from your Python code). New database tables should be define inside of your Blueprint's `models.py` file.
 
-The basic structure looks like this:
-
+Defining Tables
+---------------
+Inside of `models.py` you define a single function called `create` that takes in the current Flask-SQLAlchemy `db`
+variable as a parameter and returns one or more classes.
 ```python
 def create(db):
     class MyModel(db.Model):
         __tablename__ = "my_model"
-
-        # Define columns
+        # Define columns, etc.
 
     return MyModel
 ```
 
-If you have multiple models, simply define many classes inside of the `create()` method and return a tuple. All that
-means is you separate your classes by commas in your return statement.
+To define multiple classes, define them inside the `create` function and return them as a tuple. That is, return them
+in list separated by columns:
 
-    return ModelOne, ModelTwo, ModelThree
+`return MyModelOne, MyModelTwo`
 
-See the SQLAlchemy documentation on the
-[declarative(http://docs.sqlalchemy.org/en/rel_1_0/orm/extensions/declarative/basic_use.html)] ORM extension to learn
-about the various column types which are available. There are just two things to note:
+These classes can be accessed from your Python code using, for example, `db.MyModel`.
 
-* Instead of importing the specific SQLAlchemy models, just prefix things with db.
+### Further Reading ###
+The SQLAlchemy documentation regarding its
+[ORM system](https://docs.sqlalchemy.org/en/13/orm/extensions/declarative/basic_use.html) contains further information
+on how to define different columns (also called "attributes") as well as relationships between tables. There are just
+two slight changes to the Python syntax when working with BOFS:
+
+* Instead of importing the specific SQLAlchemy models, just prefix what you want with `db`.
 * Instead of inheriting from `Base`, where `Base = declarative_base()`, just use `db.Model`.
 
 
-The Database
-------------
-Accessing the database can be done by importing the db object:
+Accessing Tables
+----------------
+From your python code, import `db` from `BOFS.globals`.
 
 ```python
 from BOFS.globals import db
 ```
 
-### Using Models
+The `db` object provides access to all database-related functionality.
 
-* The models are accessible through `db.ModelClassNameHere`.
-
-### Queries
-
+### Reading Data ###
 * Queries can be completed by using `db.session`. Refer to the SQLAlchemy documentation on
 [using the session](http://docs.sqlalchemy.org/en/rel_0_9/orm/session.html).
 * Running raw queries can be done with: `result = db.engine.execute("sql here")`
 
 The recommended method is using `db.session`.
 
-### Examples
-
-Adding a new row to a table when you have a model defined named BejeweledStats:
+**Example:** Getting a list of all participants who have finished the experiment.
 
 ```python
-stat = db.BejeweledStats()
-stat.timeCompleted = datetime.now()
-stat.participantID = session['participantID']
-stat.roundNum = request.form['roundNum']
-stat.score = request.form['score']
+finished_participants = db.session.query(db.Participant).filter(db.Participant.finished == True).all()
+```
 
-db.session.add(stat)
+See the SQLAlchemy documentation on [querying with the ORM](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#querying)
+for more details.
+
+### Inserting Data ###
+Using SQLAlchemy you create new database rows by creating new instances of your model classes. You then set your
+attributes, indicate to the session that you want to add a new row, and commit your changes.
+
+For example:
+```python
+newRow = db.MyModel()
+newRow.column1 = "test"
+
+db.session.add(newRow)
 db.session.commit()
 ```
 
-Querying a participant and accessing the data for one of their questionnaires:
-
-```python
-participant = db.Participant.query.get(session['participantID'])
-demographics = participant.questionnaire("Demographics")
-```
-
-Getting a list of all participants who have finished the study:
-
-```python
-participants = db.session.query(db.Participant).filter(db.Participant.finished == 0).all()
-```
+See the SQLAlchemy documentation on [adding and updating objects](https://docs.sqlalchemy.org/en/13/orm/tutorial.html#querying)
+for more details.
 
 Loading Blueprints
 ==================
