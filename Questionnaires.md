@@ -1,12 +1,10 @@
-Questionnaires Documentation
-============================
 Bride of Frankensystem includes a simple questionnaire system for displaying static questionnaires. These questionnaires
 are defined in the JSON language so that they can be easily re-used across multiple projects and shared.
 
 *For a complete example questionnaire, or for a starting point, see `/examples/minimal/app/questionnaires/example.json`*
 
 Adding Questionnaires to Your Experiment
-----------------------------------------
+========================================
 
 Like with other pages in your experiment's page sequence, questionnaires must be added to the `PAGE_LIST` variable to be
 displayed to the user. After adding the questionnaires `.json` file to `/app/questionnaires`, you then add a entry to
@@ -44,7 +42,7 @@ questionnaire is modified.
 > **Do NOT use this when actually collecting data, as data loss is almost guaranteed.**
 
 Previewing Questionnaires
--------------------------
+=========================
 
 Every questionnaire inside of the `/app/questionnaires` directory can be previewed from within BOFS via the admin panel.
 This is accessed at `http://<host>:<port>/admin`, where host and port are as configured inside `run.py`.
@@ -54,7 +52,7 @@ is one listed in the page sequence and it detects that there are new columns to 
 that you use this preview feature when developing new questionnaires.
 
 JSON File Structure
--------------------
+===================
 The overall structure of the json file looks like this:
 ```json
     {
@@ -75,7 +73,7 @@ relevant metadata for the questionnaire, including the citation, questionnaire n
 
 
 Input Types
------------
+===========
 
 The following attributes are common to every type of question (except radiogrid).
 
