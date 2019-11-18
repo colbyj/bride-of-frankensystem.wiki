@@ -65,7 +65,7 @@ Some additional settings include:
   - Assigned conditions can be accessed within templates or in `views.py` files via `session['condition']`.
 * `USE_BREADCRUMBS` - (`True` or `False`) Show or hide the simple progress list on the top of the page.
   This is `True` by default.
-* `USE_LOGO` - (`True` or `False`) Show of hide the top logo. This is `True` by default.
+* `USE_LOGO` - (`True` or `False`) Show or hide the top logo. This is `True` by default.
 
 Advanced users may be interested to know that they can define their own settings here. Settings can be accessed from
 Python code using `current_app.config["MY_SETTING"]`. Flask's config is just a Python dictionary.
