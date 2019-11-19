@@ -61,7 +61,7 @@ Some additional settings include:
   - If the `start_mturk` page is used, then participants that enter the same MTurkID as a previous participant
     will get assigned the same condition (to prevent participants from gaming the system to get assigned their preferred
     condition).
-  - If this is `1` or `0`, then participants will be
+  - If this is `1` or `0`, then participants will not be assigned a condition.
   - Assigned conditions can be accessed within templates or in `views.py` files via `session['condition']`.
 * `USE_BREADCRUMBS` - (`True` or `False`) Show or hide the simple progress list on the top of the page.
   This is `True` by default.
