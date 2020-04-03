@@ -65,6 +65,7 @@ The overall structure of the json file looks like this:
 * `instructions`: string - Instructions to appear at the top of the form, before any questions are asked. Supports HTML.
 * `code`:         string - For advanced users. JavaScript code to be executed at run time.
 * `questions`:    list - A list of questions. Each question is defined as a dictionary of key-value pairs. Question types are shown below.
+* `participant_calculations`: dictionary - A dictionary of named calculated fields. The keys are the name of the calculated field and the value is the calculation. The calculation is Python-compatible code that gets executed for the calculation. Question IDs can be used as variables, and the code is not sand-boxed in any way, so some caution is required.
 
 Forms are stored as .json files inside the `/app/questionnaires/` directory.
 
