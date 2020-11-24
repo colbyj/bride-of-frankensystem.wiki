@@ -33,6 +33,12 @@ file before `app.run()`, then BOF's debug mode will be enabled. This makes use o
 debugging tools, and additionally provides a toolbar at the bottom of most of your project's pages that allows you to
 skip pages in the experiment or restart, among other actions.
 
+### Deploying Your Project
+
+BOF is set up to run your project using [Eventlet](https://eventlet.net/) when you specify `app.debug = False`. This 
+starts BOF using the relatively high-performance web server provided by Eventlet, which is capable of handling many
+concurrent connections and is suitable for BOF's use cases.
+
 
 The Configuration File
 ----------------------
