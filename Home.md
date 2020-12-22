@@ -1,5 +1,3 @@
-Developing your own BOFS projects beyond the basics will require a working knowledge of the Flask web framework. Therefore, you should start by familiarizing yourself with their [Quickstart](https://flask.palletsprojects.com/en/1.1.x/quickstart/) guide.
-
 Project Structure
 =================
 BOFS is intended to be installed as a Python library and then used for one or more projects. These projects will contain
@@ -189,11 +187,19 @@ Bride of Frankensystem includes a number of pages by default that can be used wi
   URL will be inaccessible.
 
 
+Custom Pages
+============
+If you want to display your own custom pages, you will need to extend your project with a [blueprint](https://flask.palletsprojects.com/en/1.1.x/tutorial/views/). You should familiarizing yourself with Flask's [Quickstart](https://flask.palletsprojects.com/en/1.1.x/quickstart/) guide. In particular, you should review the sections on [routing](https://flask.palletsprojects.com/en/1.1.x/quickstart/#routing), [variable routing](https://flask.palletsprojects.com/en/1.1.x/quickstart/#variable-rules), [URL building](https://flask.palletsprojects.com/en/1.1.x/quickstart/#url-building), [HTTP methods (GET and POST)](https://flask.palletsprojects.com/en/1.1.x/quickstart/#http-methods), [static files](https://flask.palletsprojects.com/en/1.1.x/quickstart/#static-files) and [rendering templates](https://flask.palletsprojects.com/en/1.1.x/quickstart/#rendering-templates). 
+
+You can refer to the [advanced example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/advanced_example) to see how these aspects of Flask are utilized in BOFS.
+
+See [Custom Pages](custom-pages) for more details.
+
 Starting a New Project
 ======================
 It is recommended that you use one of the examples as a starting point for your own project.
 
-1. Install BOFS and its prerequisites (see [Installation Instructions](install))
-2. Copy the minimal example to a new directory.
+1. Install BOFS and its prerequisites (see the [Installation Instructions](https://github.com/colbyj/bride-of-frankensystem#installation))
+2. Copy the [minimal example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/advanced_example) to a new directory.
 3. Run the `run.py` file.
 4. Go to http://localhost:5000/ to test it.
