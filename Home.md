@@ -194,6 +194,6 @@ Starting a New Project
 It is recommended that you use one of the examples as a starting point for your own project.
 
 1. Install BOFS and its prerequisites (see [Installation Instructions](install))
-2. Copying the minimal example to a new directory.
+2. Copy the minimal example to a new directory.
 3. Run the `run.py` file.
 4. Go to http://localhost:5000/ to test it.
