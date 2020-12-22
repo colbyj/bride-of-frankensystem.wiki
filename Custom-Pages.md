@@ -184,8 +184,8 @@ def example_with_form():
     return render_template("example_with_form.html")
 ```
 
-Models
-======
+Models (Database Tables)
+========================
 In BOFS, models are defined using SQLAlchemy's ORM (although there is nothing preventing you from accessing a database
 directly from your Python code). New database tables should be define inside of your Blueprint's `models.py` file.
 
@@ -218,9 +218,25 @@ two slight changes to the Python syntax when working with BOFS:
 * Instead of importing the specific SQLAlchemy models, just prefix what you want with `db`.
 * Instead of inheriting from `Base`, where `Base = declarative_base()`, just use `db.Model`.
 
+Custom Export Columns
+---------------------
+By default, you can view and export data collected in your database tables on the Administration section of BOF, by viewing a table and clicking "Export as CSV". However, for all but the simplest use cases, this approach is tedious. Further, relevant participant information is often missing from this table (e.g., assigned condition).
 
-Accessing Tables
-----------------
+A more automated approach involves defining rules for exporting data. Once defined, your desired data will be exported alongside all of the questionnaire data on the "Export" page. 
+
+These exports use the terminology of and features SQL, and so if further clarification is needed, you can refer to a SQL tutorial (e.g., https://www.sqlitetutorial.net/).
+
+The exports are defined by declaring a variable named `EXPORT` in either your blueprint's `views.py` file or your `.cfg` file. This variable is a list of dictionaries, where each dictionary defines the columns you want to export. The dictionary can contains the following keys: 
+ * **table (required):** the name of the table you are exporting from (this is not necessarily the same as the model name; it is what you define in `__tablename__ = "my_model"`).
+ * **fields (required):** A list of fields to export. These fields can be column names (e.g., `my_column`) or column expressions (e.g., `sum(my_column)`).
+ * **filter (required):** This is a SQL [WHERE](https://www.sqlitetutorial.net/sqlite-where/) expression. It is required, but can be left as a blank string. This can be used to omit rows from the table that are not of interest (e.g., `my_column > 1` or `my_column != 'text'`).
+ * **group_by (optional):** This a SQL [GROUP BY](https://www.sqlitetutorial.net/sqlite-group-by/) expression. If the table you are exporting from has groups of repeated measures that you want to analyze separately then you will need to make use of this. Each unique entry in the grouped column will have a corresponding column in the export. For example, if you had participants complete a task over multiple days, you could group by `day` and you will end up with a column for each day (e.g., `monday_my_column`, `tuesday_my_column`, etc.). It is also possible to group by multiple columns by specifying a list of column names (each a string).
+ * **order_by (required if group_by is used):** This is a SQL [ORDER BY](https://www.sqlitetutorial.net/sqlite-order-by/) expression. It is required if `group_by` is being used and determines the order of the columns in the export. 
+
+Examples coming soon.
+
+Accessing Tables from Python
+----------------------------
 From your python code, import `db` from `BOFS.globals`.
 
 ```python
