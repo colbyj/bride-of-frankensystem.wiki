@@ -274,6 +274,8 @@ This will add a new column to the export, `avg(avgFps)` which contains the avera
 }
 ```
 
+This will add one column for each unique sessionNumber, in the form of `sessionNumber_sum(duration)`.
+
 Accessing Tables from Python
 ----------------------------
 From your python code, import `db` from `BOFS.globals`.
