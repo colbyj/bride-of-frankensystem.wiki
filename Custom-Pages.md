@@ -233,7 +233,46 @@ The exports are defined by declaring a variable named `EXPORT` in either your bl
  * **group_by (optional):** This a SQL [GROUP BY](https://www.sqlitetutorial.net/sqlite-group-by/) expression. If the table you are exporting from has groups of repeated measures that you want to analyze separately then you will need to make use of this. Each unique entry in the grouped column will have a corresponding column in the export. For example, if you had participants complete a task over multiple days, you could group by `day` and you will end up with a column for each day (e.g., `monday_my_column`, `tuesday_my_column`, etc.). It is also possible to group by multiple columns by specifying a list of column names (each a string).
  * **order_by (required if group_by is used):** This is a SQL [ORDER BY](https://www.sqlitetutorial.net/sqlite-order-by/) expression. It is required if `group_by` is being used and determines the order of the columns in the export. 
 
-Examples coming soon.
+### Examples ###
+
+Consider the following `models.py`:
+
+```python
+def create(db):
+    class Trial(db.Model):
+        __tablename__ = "trial"
+        trialID = db.Column(db.Integer, primary_key=True, autoincrement=True)
+        participantID = db.Column(db.Integer, db.ForeignKey('participant.participantID'))
+        duration = db.Column(db.Float, nullable=False, default=0.0)
+        avgFps = db.Column(db.Float, nullable=False, default=0.0)
+        trialNumber = db.Column(db.Integer, nullable=False, default=0)
+        sessionNumber = db.Column(db.Integer, nullable=False, default=0)
+
+    return Trial
+```
+
+**Example 1:** `avgFps` logs the framerate the participant experienced for each trial. If we want to know the participants average FPS throughout all of their trials, we can use the following export:
+
+```python
+{
+  'table': 'trial',
+  'filter': '',
+  'fields': ['avg(avgFps)']
+}
+```
+This will add a new column to the export, `avg(avgFps)` which contains the average of all of the average framerates.
+
+**Example 2:** If we wanted to calculate the total duration of all trials after the first 10 trials, grouped by session (i.e., one column per session), we can use the following export:
+
+```python
+{
+  'table': 'trial',
+  'group_by': 'sessionNumber',
+  'order_by': 'sessionNumber',
+  'filter': 'trialNumber > 10',
+  'fields': ['sum(duration)']
+}
+```
 
 Accessing Tables from Python
 ----------------------------
