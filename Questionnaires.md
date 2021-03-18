@@ -336,4 +336,4 @@ Currently, the following types of input are supported:
 Custom Exports
 ==============
 
-TODO
+TODO (see [Issue 3](https://github.com/colbyj/bride-of-frankensystem/issues/3) for an example)
