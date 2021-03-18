@@ -110,8 +110,6 @@ Currently, the following types of input are supported:
 - `q_text`: list of dictionaries that describe each individual question (required)
     - `id`: unique id of the row of radio buttons (string)
     - `text`: question text (string)
-    - `reversed`: an optional field. If set to `true`, then the value will be reversed in the questionnaire results, but NOT the CSV data export.
-
 
 **Example**
 ```json
@@ -334,3 +332,8 @@ Currently, the following types of input are supported:
         "text": "These are some instructions which will appear wherever you place this question."
     }
 ```
+
+Custom Exports
+==============
+
+TODO
