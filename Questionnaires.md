@@ -56,14 +56,21 @@ JSON File Structure
 The overall structure of the json file looks like this:
 ```json
     {
-        "instructions":"Please rate each video game experience....",
+        "title": "",
+        "reference": "",
+        "doi": "",
+        "instructions": "",
         "code":"",
-        "questions": [ ]
+        "questions": [ ],
+        "participant_calculations": {}
     }
 ```
 
-* `instructions`: string - Instructions to appear at the top of the form, before any questions are asked. Supports HTML.
-* `code`:         string - For advanced users. JavaScript code to be executed at run time.
+* `title`:        string - Optional field used to label the questionnaire for reference only. This is never shown to participants and only shows up on the preview in the Administration section.
+* `reference`:    string - Optional field to store the citation information for the questionnaire. This is never shown to participants and only shows up on the preview in the Administration section.
+* `doi`:          string - Optional field to store the doi string relating to the citation. This is never shown to participants and only shows up as a link on the preview in the Administration section.
+* `instructions`: string - Instructions to appear at the top of the form, before any questions are asked. Supports HTML. Optional.
+* `code`:         string - For advanced users. JavaScript code to be executed at run time. Optional.
 * `questions`:    list - A list of questions. Each question is defined as a dictionary of key-value pairs. Question types are shown below.
 * `participant_calculations`: dictionary - A dictionary of named calculated fields. The keys are the name of the calculated field and the value is the calculation. The calculation is Python-compatible code that gets executed for the calculation. Question IDs can be used as variables, and the code is not sand-boxed in any way, so some caution is required.
 
@@ -336,4 +343,19 @@ Currently, the following types of input are supported:
 Custom Exports
 ==============
 
-TODO (see [Issue 3](https://github.com/colbyj/bride-of-frankensystem/issues/3) for an example)
+If you want to perform calculations with the data captured by this questionnaire, you can do so. The calculations must be placed inside of the `participant_calculations` dictionary. The key is the variable name (that will become the column header in the export) and the value is Python code that represents the calculation. The Python code can reference any of the question `id`s within the questionnaire.
+
+**Example**
+```json
+  "participant_calculations": {
+    "MyVariable": "mean([id01, id02, id03, id04, id05])"
+  }
+```
+
+The following functions are supported: `mean`, `variance`, `std`, and `median`.
+
+If you have numpy installed, the functions from that package will be used. 
+
+If you are running Python 3 without numpy, functions from the built in statistics library will be used.
+
+If you are running Python 2.7 without numpy, custom functions will be used (see the [source code](https://github.com/colbyj/bride-of-frankensystem/blob/master/BOFS/util.py) for details).
