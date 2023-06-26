@@ -3,14 +3,18 @@ Project Structure
 BOFS is intended to be installed as a Python library and then used for one or more projects. These projects will contain
 the following files and directories:
 
-* `/project.cfg` (A file that defines project-related settings.)
+* `/project.toml` (A file that defines project-related settings.)
 * `/questionnaires` (The directory in which you will place all json-defined questionnaires.)
 * `/templates` (A directory that you can use to add your own or override the default Flask/Jinja2 templates.)
 * `/templates/instructions` (Adding an HTML file to this directory makes it accessible at the `/instructions/<file_name>` URL. This is intended as a convenient way of showing text instruction pages.)
 * `/tables` (A directory that you can use to define custom database tables that you can use for logging. Database table definitions are in the `.json` format and two examples are provided in the [advanced example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/advanced_example).)
 
+You can also create custom _blueprints_, with each blueprint receiving its own folder. This is how you add custom pages to your BOFS project.
+
 The run.py File
 ---------------
+**WARNING! This approach is deprecated in BOFS 2.0. Projects should now be started by the `BOFS` system command.**
+
 This file typically performs the following:
 
 1. Adds the `app` directory to the current working path.
