@@ -3,10 +3,11 @@ Project Structure
 BOFS is intended to be installed as a Python library and then used for one or more projects. These projects will contain
 the following files and directories:
 
-* `/run.py` (the entry point of the application)
-* `/app/project.cfg` (a file that defines project-related settings)
-* `/app/questionnaires` (the directory in which you will place all json-defined questionnaires)
-* `/app/templates` (a directory that you can use to add your own or override the default Flask/Jinja2 templates)
+* `/project.cfg` (A file that defines project-related settings.)
+* `/questionnaires` (The directory in which you will place all json-defined questionnaires.)
+* `/templates` (A directory that you can use to add your own or override the default Flask/Jinja2 templates.)
+* `/templates/instructions` (Adding an HTML file to this directory makes it accessible at the `/instructions/<file_name>` URL. This is intended as a convenient way of showing text instruction pages.)
+* `/tables` (A directory that you can use to define custom database tables that you can use for logging. Database table definitions are in the `.json` format and two examples are provided in the [advanced example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/advanced_example).)
 
 The run.py File
 ---------------
@@ -40,7 +41,7 @@ concurrent connections and is suitable for BOF's use cases.
 
 The Configuration File
 ----------------------
-Your project's `.cfg` file defines a number of important settings within BOF and Flask (as noted
+Your project's configuration file (the `.toml` in your project root) file defines a number of important settings within BOF and Flask (as noted
 [here](https://flask.palletsprojects.com/en/1.1.x/api/?highlight=config#flask.Config)). You will want to change the
 following settings:
 
@@ -123,30 +124,21 @@ would like to display.
 Routing by Condition
 --------------------
 One simple way of making use of assigned conditions is to define specific page sequences for users based on their
-assigned condition number. These are added in place of a single page. For example:
+assigned condition number. These are added in place of a single page. For example (in `toml` format):
 
-```python
+```toml
     PAGE_LIST = [
-        {'name': 'Consent', 'path': 'consent'},
-        {'name': 'Questionnaire', 'path': 'questionnaire/example'},
-        {
-            'conditional_routing':
-            [
-                {
-                    'condition': 1, 'page_list':
-                    [
-                        {'name': 'Task Instructions', 'path': 'instructions/1'}
-                    ]
-                },
-                {
-                    'condition': 2, 'page_list':
-                    [
-                        {'name': 'Task Instructions', 'path': 'instructions/2'}
-                    ]
-                }
-            ]
-        },
-        {'name': 'End', 'path': 'end'}
+        {name='Consent', path='consent'},
+        {name='Questionnaire', path=questionnaire/example'},
+        {conditional_routing=[
+            {condition=1, page_list=[
+                {name='Task Instructions', path='instructions/1'}
+            ]},
+            {condition=1, page_list=[
+                {name='Task Instructions', path='instructions/1'}
+            ]}
+        ]},
+        {name='End', path='end'}
     ]
 ```
 
@@ -200,6 +192,6 @@ Starting a New Project
 It is recommended that you use one of the examples as a starting point for your own project.
 
 1. Install BOFS and its prerequisites (see the [Installation Instructions](https://github.com/colbyj/bride-of-frankensystem#installation))
-2. Copy the [minimal example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/advanced_example) to a new directory.
-3. Run the `run.py` file.
+2. Copy the [minimal example](https://github.com/colbyj/bride-of-frankensystem-examples/tree/master/minimal_example) to a new directory.
+3. Open up your terminal, navigate to the directory, and run `BOFS minimal.toml -d`.
 4. Go to http://localhost:5000/ to test it.
