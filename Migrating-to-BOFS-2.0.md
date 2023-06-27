@@ -18,7 +18,7 @@ It is highly recommended that you adjust these parts of your project.
 * The prompt on the external_id page can now be configured.
 * Configuration options for completion codes. Can now be auto generated, a static pre-defined code, or no code at all.
 * Can now specify an outgoing URL, to redirect participants after they have completed the study.
-* If PROLIFIC_PID is passed in as a URL parameter (i.e., via `/?PROLIFIC_PID=...`), the session variable and that value will show up on the /external_id page.
+* If PROLIFIC_PID is passed in as a URL parameter (i.e., via `/?PROLIFIC_PID=...`), a session variable will be set and that value will show up on the /external_id page.
 * Conditions are now defined differently. They now are given labels and can be enabled/disabled.
 * Changes to work with latest SQLAlchemy
 * Consent text is now read in from a separate `.html` file instead of from the configuration.
