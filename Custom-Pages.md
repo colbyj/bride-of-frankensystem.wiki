@@ -233,7 +233,7 @@ The exports are defined by declaring a variable named `EXPORT` in either your bl
 
 A dictionary can be defined in several different places to define how you want to export your data. 
 * It can be defined in your `views.py` file in a variable called `EXPORT`. This variable should be a list of dictionaries.
-* It can be defined in a `.json` file that defines the associated table in a list labelled `exports`:
+* It can be defined in a `.json` file that defines the associated table (located in the `/tables` directory) in a list labelled `exports`:
 ``` json
 {
   "columns": {...},
