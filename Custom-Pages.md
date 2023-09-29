@@ -225,11 +225,12 @@ By default, you can view and export data collected in your database tables on th
 These exports use the terminology and features of SQL, so if further clarification is needed, you can refer to a SQL tutorial (e.g., https://www.sqlitetutorial.net/).
 
 The exports are defined by declaring a variable named `EXPORT` in either your blueprint's `views.py` file or your `.cfg` file. This variable is a list of dictionaries, where each dictionary defines the columns you want to export. The dictionary can contains the following keys: 
- * **table (required):** the name of the table you are exporting from (this is not necessarily the same as the model name; it is what you define in `__tablename__ = "my_model"`).
- * **fields (required):** A list of fields to export. These fields can be column names (e.g., `my_column`) or column expressions (e.g., `sum(my_column)`). _Note:_ you will want to include an aggregate function in your field's definition (MIN, MAX, SUM, COUNT, or AVG) unless there is only one row in your table per each participant.
- * **filter (required):** This is a SQL [WHERE](https://www.sqlitetutorial.net/sqlite-where/) expression. It is required but can be left as a blank string. This can be used to omit rows from the table that are not of interest (e.g., `my_column > 1` or `my_column != 'text'`).
+ * **table (required):** the class name of the table you are exporting from, as a string.
+ * **fields (required):** A dictionary of fields to export. This dictionary's keys are the names you want for your column, and the values are the data you want to export. This data can be the database table's column names (e.g., `my_column`) or column expressions (e.g., `sum(my_column)`). _Note:_ you will want to include an aggregate function in your field's definition (MIN, MAX, SUM, COUNT, or AVG) unless there is only one row in your table per each participant.
+ * **filter (optional):** This is a SQL [WHERE](https://www.sqlitetutorial.net/sqlite-where/) expression. This can be used to omit rows from the table that are not of interest (e.g., `my_column > 1` or `my_column != 'text'`).
  * **group_by (optional):** This a SQL [GROUP BY](https://www.sqlitetutorial.net/sqlite-group-by/) expression. If the table you are exporting from has groups of repeated measures that you want to analyze separately then you will need to make use of this. Each unique entry in the grouped column will have a corresponding column in the export. For example, if you had participants complete a task over multiple days, you could group by `day` and you will end up with a column for each day (e.g., `monday_my_column`, `tuesday_my_column`, etc.). It is also possible to group by multiple columns by specifying a list of column names (each a string).
- * **order_by (required if group_by is used):** This is a SQL [ORDER BY](https://www.sqlitetutorial.net/sqlite-order-by/) expression. It is required if `group_by` is being used and determines the order of the columns in the export. 
+ * **order_by:** This is a SQL [ORDER BY](https://www.sqlitetutorial.net/sqlite-order-by/) expression. It determines the order of the columns in the export. 
+* **having:** This a SQL [HAVING](https://www.sqlitetutorial.net/sqlite-having/) expression. It can only be used if `group_by` is used.
 
 A dictionary can be defined in several different places to define how you want to export your data. 
 * It can be defined in your `views.py` file in a variable called `EXPORT`. This variable should be a list of dictionaries.
@@ -268,7 +269,7 @@ def create(db):
 {
   'table': 'trial',
   'filter': '',
-  'fields': ['avg(avgFps)']
+  'fields': {'average_fps': 'avg(avgFps)'}
 }
 ```
 This will add a new column to the export, `avg(avgFps)` which contains the average of all of the average framerates.
@@ -281,7 +282,7 @@ This will add a new column to the export, `avg(avgFps)` which contains the avera
   'group_by': 'sessionNumber',
   'order_by': 'sessionNumber',
   'filter': 'trialNumber > 10',
-  'fields': ['sum(duration)']
+  'fields': {'total_play_time': 'sum(duration)'}]
 }
 ```
 
