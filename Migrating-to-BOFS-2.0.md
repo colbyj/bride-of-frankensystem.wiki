@@ -3,9 +3,9 @@ For the most part, BOFS 2.0 is backwards compatible with older versions of BOFS.
 # Breaking changes
 You _must_ consider these to get your project working.
 
-* BOFS no longer supports 2.7x -- you must use Python 3.7.x or newer.
-* run.py files are no longer used. You must specify your port in your configuration file and start your project via the `BOFS` command (that command is installed when you install BOFS via `pip`).
-* Consent HTML code should no longer be included in your configuration file. It should be in a `consent.html` file in the same directory as your configuration file. 
+* BOFS no longer supports 2.*x -- you must use Python 3.7.x or newer.
+* run.py files are no longer used. You must specify your port in your configuration file and start your project via the `BOFS` command (that command is installed when you install BOFS via `pip`). (You might have some success using this approach, but it is not supported.)
+* Consent HTML code should no longer be included in your configuration file. It should be in a `consent.html` file that is located in the same directory as your configuration file. 
 * Instead of specifying a number of conditions, conditions must now be named. These names are used when exporting data from BOFS. See the advanced example's [`.toml` file](https://github.com/colbyj/bride-of-frankensystem-examples/blob/master/advanced_example/advanced.toml) for an example.
 
 # Strongly recommend changes
