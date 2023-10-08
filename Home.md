@@ -138,8 +138,8 @@ assigned condition number. These are added in place of a single page. For exampl
             {condition=1, page_list=[
                 {name='Task Instructions', path='instructions/1'}
             ]},
-            {condition=1, page_list=[
-                {name='Task Instructions', path='instructions/1'}
+            {condition=2, page_list=[
+                {name='Task Instructions', path='instructions/2'}
             ]}
         ]},
         {name='End', path='end'}
