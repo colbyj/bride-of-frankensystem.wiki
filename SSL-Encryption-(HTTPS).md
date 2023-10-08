@@ -28,6 +28,8 @@ server {
         location / {
                 resolver 8.8.8.8;
                 proxy_pass http://localhost:5001;  # localhost will work here, and the port should be the port you configured in your BOFS project.
+                proxy_set_header Host $http_host;
+                proxy_set_header X-Real-IP $remote_addr;
         }
 }
 ```
