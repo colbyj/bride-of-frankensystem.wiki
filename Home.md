@@ -1,3 +1,5 @@
+Please visit [https://bride-of-frankensystem.readthedocs.io/en/latest/] for the most up to date documentation.
+
 Project Structure
 =================
 BOFS is intended to be installed as a Python library and then used for one or more projects. These projects will contain
