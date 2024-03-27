@@ -1,4 +1,4 @@
-Please visit [https://bride-of-frankensystem.readthedocs.io/en/latest/] for the most up to date documentation.
+Please visit [https://bride-of-frankensystem.readthedocs.io/en/latest/](https://bride-of-frankensystem.readthedocs.io/en/latest/) for the most up to date documentation.
 
 Project Structure
 =================
